@@ -6,8 +6,15 @@ const parseOrigins = (raw) => {
   if (!raw) return ['http://localhost:5173'];
   return raw
     .split(',')
-    .map((item) => item.trim())
-    .filter(Boolean);
+    .map((item) => item.trim().replace(/\/+$/, ''))
+    .filter(Boolean)
+    .map((item) => {
+      try {
+        return new URL(item).origin;
+      } catch {
+        return item;
+      }
+    });
 };
 
 export const env = {
@@ -15,9 +22,9 @@ export const env = {
   nodeEnv: process.env.NODE_ENV || 'development',
   isProduction: process.env.NODE_ENV === 'production',
   frontendUrls: parseOrigins(process.env.FRONTEND_URL),
-  supabaseUrl: process.env.SUPABASE_URL || '',
-  supabaseAnonKey: process.env.SUPABASE_ANON_KEY || '',
-  supabaseServiceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY || '',
+  supabaseUrl: (process.env.SUPABASE_URL || '').trim().replace(/\/+$/, ''),
+  supabaseAnonKey: (process.env.SUPABASE_ANON_KEY || '').trim(),
+  supabaseServiceRoleKey: (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim(),
   guestCookieName: process.env.GUEST_SESSION_COOKIE_NAME || 'ww_guest_session',
   guestSessionDays: Number(process.env.GUEST_SESSION_DAYS || 90)
 };

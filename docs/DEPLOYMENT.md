@@ -12,10 +12,13 @@ WedWish is architected to deploy at **₹0 / $0 monthly infrastructure cost** us
    2. `supabase/migrations/002_rls_policies.sql`
    3. `supabase/migrations/003_reservation_rpcs.sql`
    4. `supabase/migrations/004_suggestion_rpcs.sql`
-3. Configure **Authentication → URL Configuration**:
+3. Configure **Authentication → Providers → Email**:
+   - Ensure **Email** is enabled.
+   - *(Recommended for zero-cost MVP)*: Toggle **Confirm email** **OFF** unless you connect a custom SMTP provider—Supabase's default free-tier mailer allows only 2 signup emails/hour and links can be invalidated by email link scanners.
+4. Configure **Authentication → URL Configuration**:
    - **Site URL**: `https://<your-site>.pages.dev` (or your custom domain)
    - **Redirect URLs**: `https://<your-site>.pages.dev/**`
-4. Copy `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` from **Project Settings → API**.
+5. Copy `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` from **Project Settings → API**.
 
 ---
 
@@ -29,7 +32,7 @@ WedWish is architected to deploy at **₹0 / $0 monthly infrastructure cost** us
    - **Health Check Path**: `/api/health`
 3. Set environment variables in Render:
    - `NODE_ENV=production`
-   - `FRONTEND_URL=https://<your-site>.pages.dev` (comma-separated if adding a custom domain)
+   - `FRONTEND_URL=https://<your-site>.pages.dev` (exact origin without a trailing slash; comma-separated if adding a custom domain or Cloudflare preview URL such as `https://abc123.<your-site>.pages.dev`)
    - `SUPABASE_URL=...`
    - `SUPABASE_ANON_KEY=...`
    - `SUPABASE_SERVICE_ROLE_KEY=...` *(secret)*

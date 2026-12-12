@@ -47,6 +47,14 @@ export const registerCouple = async ({ supabaseAuth, supabaseAdmin }, payload) =
     throw Errors.internal('Registration did not return a user record.');
   }
 
+  // When email confirmation is enabled in Supabase Auth, duplicate signups return an
+  // obfuscated user object with an empty identities array instead of an error.
+  if (Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+    throw Errors.conflict(
+      'An account with this email already exists. Please sign in or confirm your email.'
+    );
+  }
+
   // Upsert profile into public.users so it is guaranteed available immediately
   const { data: userRow, error: upsertError } = await supabaseAdmin
     .from('users')
@@ -63,6 +71,12 @@ export const registerCouple = async ({ supabaseAuth, supabaseAdmin }, payload) =
     .single();
 
   if (upsertError) {
+    console.error('Couple profile upsert failed:', {
+      code: upsertError.code,
+      message: upsertError.message,
+      details: upsertError.details,
+      hint: upsertError.hint
+    });
     throw Errors.internal('Account created, but failed to save couple profile.');
   }
 
@@ -99,6 +113,12 @@ export const loginCouple = async ({ supabaseAuth, supabaseAdmin }, payload) => {
     .maybeSingle();
 
   if (profileError) {
+    console.error('Couple profile lookup failed:', {
+      code: profileError.code,
+      message: profileError.message,
+      details: profileError.details,
+      hint: profileError.hint
+    });
     throw Errors.internal('Failed to load couple profile.');
   }
 
@@ -121,6 +141,12 @@ export const loginCouple = async ({ supabaseAuth, supabaseAdmin }, payload) => {
       .single();
 
     if (createError) {
+      console.error('Couple profile backfill failed:', {
+        code: createError.code,
+        message: createError.message,
+        details: createError.details,
+        hint: createError.hint
+      });
       throw Errors.internal('Failed to synchronize couple profile.');
     }
     userRecord = created;
