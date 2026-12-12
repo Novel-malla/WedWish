@@ -1,0 +1,16 @@
+{
+  "name": "WedWish — Wedding Gift Registry",
+  "short_name": "WedWish",
+  "description": "India-first collaborative wedding gift registry.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf7f2",
+  "theme_color": "#2d5a43",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}
