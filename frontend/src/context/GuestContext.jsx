@@ -10,8 +10,8 @@ export const GuestProvider = ({ children }) => {
 
   const refreshGuestSession = useCallback(async () => {
     try {
-      const data = await apiRequest('/guest/session');
-      setGuest(data.guest);
+      const data = await apiRequest('/guest/session?optional=1');
+      setGuest(data.guest || null);
       setJoinedWeddings(data.joinedWeddings || []);
     } catch {
       setGuest(null);

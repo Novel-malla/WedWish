@@ -12,6 +12,7 @@ WedWish is architected to deploy at **₹0 / $0 monthly infrastructure cost** us
    2. `supabase/migrations/002_rls_policies.sql`
    3. `supabase/migrations/003_reservation_rpcs.sql`
    4. `supabase/migrations/004_suggestion_rpcs.sql`
+   5. `supabase/migrations/005_service_role_grants.sql`
 3. Configure **Authentication → Providers → Email**:
    - Ensure **Email** is enabled.
    - *(Recommended for zero-cost MVP)*: Toggle **Confirm email** **OFF** unless you connect a custom SMTP provider—Supabase's default free-tier mailer allows only 2 signup emails/hour and links can be invalidated by email link scanners.
@@ -50,8 +51,9 @@ WedWish is architected to deploy at **₹0 / $0 monthly infrastructure cost** us
    - **Root Directory**: `frontend`
    - **Build Command**: `npm run build`
    - **Build Output Directory**: `dist`
-3. Add Environment Variable (Production & Preview):
-   - `VITE_API_BASE_URL=https://<your-render-service>.onrender.com/api`
+3. Add Environment Variables in Cloudflare Pages (Production & Preview):
+   - `VITE_API_BASE_URL=/api` *(routes API calls through the included same-origin Cloudflare Pages Function [`frontend/functions/api/[[path]].js`](../frontend/functions/api/%5B%5Bpath%5D%5D.js) so `ww_guest_session` is a first-party cookie and works in Chrome Incognito, Safari, and mobile browsers)*
+   - `BACKEND_ORIGIN=https://<your-render-service>.onrender.com` *(exact Render origin, no trailing slash)*
 4. SPA routing is automatically handled by `frontend/public/_redirects` (`/* /index.html 200`), ensuring invitation links (`/wedding/:code`) and partner invite links (`/partner-invite/:code`) load cleanly on direct visits and page refreshes.
 
 ---

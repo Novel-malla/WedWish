@@ -26,6 +26,7 @@ WedWish helps couples in India create a curated wedding gift wishlist and share 
    - Copy and run [`supabase/migrations/002_rls_policies.sql`](./supabase/migrations/002_rls_policies.sql)
    - Copy and run [`supabase/migrations/003_reservation_rpcs.sql`](./supabase/migrations/003_reservation_rpcs.sql)
    - Copy and run [`supabase/migrations/004_suggestion_rpcs.sql`](./supabase/migrations/004_suggestion_rpcs.sql)
+   - Copy and run [`supabase/migrations/005_service_role_grants.sql`](./supabase/migrations/005_service_role_grants.sql)
 4. Verify in **Table Editor** that all 9 tables were created:
    `users`, `weddings`, `guest_sessions`, `wedding_members`, `invitations`, `gifts`, `gift_reservations`, `gift_suggestions`, `notifications`.
 5. Configure **Authentication** in Supabase Dashboard:

@@ -8,13 +8,24 @@ import {
 
 export const getSession = async (req, res, next) => {
   try {
+    if (!req.guestSession) {
+      return res.status(200).json({
+        authenticated: false,
+        guest: null,
+        joinedWeddings: []
+      });
+    }
+
     const result = await getGuestSessionDetails(
       req.app.locals.supabase,
       req.guestSession
     );
-    res.status(200).json(result);
+    return res.status(200).json({
+      authenticated: true,
+      ...result
+    });
   } catch (err) {
-    next(err);
+    return next(err);
   }
 };
 
