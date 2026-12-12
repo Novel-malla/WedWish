@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { apiRequest } from '../../api/client.js';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { buildWhatsAppShareUrl, formatDateIST } from '../../utils/formatters.js';
+import { useDocumentTitle } from '../../utils/useDocumentTitle.js';
 
 const EMPTY_FORM = {
   weddingName: '',
@@ -16,6 +17,7 @@ const EMPTY_FORM = {
 };
 
 export const CoupleDashboardPage = () => {
+  useDocumentTitle('Couple Dashboard');
   const { user, refreshUser } = useAuth();
   const [weddings, setWeddings] = useState([]);
   const [loading, setLoading] = useState(true);

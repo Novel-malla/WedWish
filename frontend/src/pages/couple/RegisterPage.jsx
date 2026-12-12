@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext.jsx';
+import { useDocumentTitle } from '../../utils/useDocumentTitle.js';
 
 export const RegisterPage = () => {
+  useDocumentTitle('Create Wedding Registry');
   const { isAuthenticated, register } = useAuth();
   const navigate = useNavigate();
 

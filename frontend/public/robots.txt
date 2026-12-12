@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /guest
+Disallow: /partner-invite
+
+# Replace with your exact live Cloudflare Pages or custom domain URL
+Sitemap: https://wedwish.pages.dev/sitemap.xml

@@ -3,6 +3,44 @@ const API_BASE_URL =
 
 const TOKEN_STORAGE_KEY = 'wedwish_couple_session';
 
+// Track slow requests (e.g. Render free-tier cold start after 15m inactivity)
+let inFlightCount = 0;
+let slowTimer = null;
+let isSlowServer = false;
+const slowListeners = new Set();
+
+const notifySlowListeners = (nextState) => {
+  if (isSlowServer === nextState) return;
+  isSlowServer = nextState;
+  slowListeners.forEach((cb) => cb(isSlowServer));
+};
+
+const trackRequestStart = () => {
+  inFlightCount += 1;
+  if (inFlightCount === 1 && !slowTimer) {
+    slowTimer = setTimeout(() => {
+      if (inFlightCount > 0) notifySlowListeners(true);
+    }, 3500);
+  }
+};
+
+const trackRequestEnd = () => {
+  inFlightCount = Math.max(0, inFlightCount - 1);
+  if (inFlightCount === 0) {
+    if (slowTimer) {
+      clearTimeout(slowTimer);
+      slowTimer = null;
+    }
+    notifySlowListeners(false);
+  }
+};
+
+export const subscribeSlowServer = (listener) => {
+  slowListeners.add(listener);
+  listener(isSlowServer);
+  return () => slowListeners.delete(listener);
+};
+
 export class ApiError extends Error {
   constructor(status, code, message, details = null) {
     super(message);
@@ -80,12 +118,18 @@ export const apiRequest = async (
     }
   }
 
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    method,
-    headers,
-    credentials: 'include',
-    body: body !== null ? JSON.stringify(body) : undefined
-  });
+  trackRequestStart();
+  let response;
+  try {
+    response = await fetch(`${API_BASE_URL}${path}`, {
+      method,
+      headers,
+      credentials: 'include',
+      body: body !== null ? JSON.stringify(body) : undefined
+    });
+  } finally {
+    trackRequestEnd();
+  }
 
   if (response.status === 401 && auth && retryOn401) {
     const refreshed = await attemptTokenRefresh();

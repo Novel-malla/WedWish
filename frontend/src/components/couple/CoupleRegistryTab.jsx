@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { apiRequest } from '../../api/client.js';
 import { formatINR } from '../../utils/formatters.js';
 import { GiftFiltersBar } from '../common/GiftFiltersBar.jsx';
+import { GiftThumb } from '../common/GiftThumb.jsx';
 import { StatusBadge } from '../common/StatusBadge.jsx';
 import { GiftFormModal } from './GiftFormModal.jsx';
 
@@ -163,9 +164,11 @@ export const CoupleRegistryTab = ({ weddingId }) => {
         <div className="cards-grid">
           {gifts.map((gift) => (
             <article key={gift.id} className="card gift-card">
-              {gift.imageUrl && (
-                <img src={gift.imageUrl} alt={gift.name} className="gift-thumb" />
-              )}
+              <GiftThumb
+                imageUrl={gift.imageUrl}
+                name={gift.name}
+                category={gift.category}
+              />
 
               <div className="gift-card-top">
                 <span className="gift-category">{gift.category}</span>

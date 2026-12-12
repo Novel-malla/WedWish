@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext.jsx';
+import { useDocumentTitle } from '../../utils/useDocumentTitle.js';
 
 export const LoginPage = () => {
+  useDocumentTitle('Couple Login');
   const { isAuthenticated, login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();

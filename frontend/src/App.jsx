@@ -3,6 +3,7 @@ import { AuthProvider } from './context/AuthContext.jsx';
 import { GuestProvider } from './context/GuestContext.jsx';
 import { Navbar } from './components/common/Navbar.jsx';
 import { ProtectedRoute } from './components/common/ProtectedRoute.jsx';
+import { ServerWakeBanner } from './components/common/ServerWakeBanner.jsx';
 import { LandingPage } from './pages/LandingPage.jsx';
 import { LoginPage } from './pages/couple/LoginPage.jsx';
 import { RegisterPage } from './pages/couple/RegisterPage.jsx';
@@ -18,6 +19,7 @@ export const App = () => {
       <GuestProvider>
         <BrowserRouter>
           <Navbar />
+          <ServerWakeBanner />
           <Routes>
             <Route path="/" element={<LandingPage />} />
             <Route path="/login" element={<LoginPage />} />

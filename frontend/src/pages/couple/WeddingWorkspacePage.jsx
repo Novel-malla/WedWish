@@ -6,6 +6,7 @@ import { CoupleRegistryTab } from '../../components/couple/CoupleRegistryTab.jsx
 import { CoupleReservationsTab } from '../../components/couple/CoupleReservationsTab.jsx';
 import { CoupleSuggestionsTab } from '../../components/couple/CoupleSuggestionsTab.jsx';
 import { buildWhatsAppShareUrl, formatDateIST } from '../../utils/formatters.js';
+import { useDocumentTitle } from '../../utils/useDocumentTitle.js';
 
 export const WeddingWorkspacePage = () => {
   const { weddingId } = useParams();
@@ -13,6 +14,7 @@ export const WeddingWorkspacePage = () => {
 
   const [tab, setTab] = useState('gifts');
   const [wedding, setWedding] = useState(null);
+  useDocumentTitle(wedding?.weddingName);
   const [owners, setOwners] = useState([]);
   const [guests, setGuests] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -255,13 +257,37 @@ export const WeddingWorkspacePage = () => {
           </p>
         </div>
 
-        <span
-          className={
-            wedding?.invitationsEnabled ? 'badge badge-success' : 'badge badge-warning'
-          }
-        >
-          {wedding?.invitationsEnabled ? 'Guest Invites Active' : 'Guest Invites Paused'}
-        </span>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem' }}>
+          <span
+            className={
+              wedding?.invitationsEnabled ? 'badge badge-success' : 'badge badge-warning'
+            }
+          >
+            {wedding?.invitationsEnabled ? 'Guest Invites Active' : 'Guest Invites Paused'}
+          </span>
+          {wedding?.invitationUrl && (
+            <>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={handleCopyGuestLink}
+              >
+                {copiedGuestLink ? 'Link Copied!' : 'Copy Guest Link'}
+              </button>
+              <a
+                href={buildWhatsAppShareUrl({
+                  weddingName: wedding.weddingName,
+                  invitationUrl: wedding.invitationUrl
+                })}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-primary btn-sm"
+              >
+                Share on WhatsApp
+              </a>
+            </>
+          )}
+        </div>
       </div>
 
       {error && (

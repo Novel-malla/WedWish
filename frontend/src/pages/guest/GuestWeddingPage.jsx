@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { apiRequest } from '../../api/client.js';
 import { GiftFiltersBar } from '../../components/common/GiftFiltersBar.jsx';
+import { GiftThumb } from '../../components/common/GiftThumb.jsx';
 import { NotificationsPanel } from '../../components/common/NotificationsPanel.jsx';
 import { StatusBadge } from '../../components/common/StatusBadge.jsx';
 import { GuestReservationsTab } from '../../components/guest/GuestReservationsTab.jsx';
@@ -11,6 +12,7 @@ import { SuggestionFormModal } from '../../components/guest/SuggestionFormModal.
 import { GIFT_CATEGORIES } from '../../constants/gifts.js';
 import { useGuest } from '../../context/GuestContext.jsx';
 import { formatDateIST, formatINR } from '../../utils/formatters.js';
+import { useDocumentTitle } from '../../utils/useDocumentTitle.js';
 
 export const GuestWeddingPage = () => {
   const { weddingId } = useParams();
@@ -19,6 +21,9 @@ export const GuestWeddingPage = () => {
 
   const [tab, setTab] = useState('wishlist');
   const [data, setData] = useState(null);
+  useDocumentTitle(
+    data?.wedding?.weddingName ? `${data.wedding.weddingName} Wishlist` : 'Wedding Registry'
+  );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [actionFeedback, setActionFeedback] = useState('');
@@ -407,9 +412,11 @@ export const GuestWeddingPage = () => {
             <div className="cards-grid">
               {gifts.map((gift) => (
                 <article key={gift.id} className="card gift-card">
-                  {gift.imageUrl && (
-                    <img src={gift.imageUrl} alt={gift.name} className="gift-thumb" />
-                  )}
+                  <GiftThumb
+                    imageUrl={gift.imageUrl}
+                    name={gift.name}
+                    category={gift.category}
+                  />
 
                   <div className="gift-card-top">
                     <span className="gift-category">{gift.category}</span>

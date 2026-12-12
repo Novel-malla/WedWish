@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { apiRequest } from '../../api/client.js';
 import { useGuest } from '../../context/GuestContext.jsx';
 import { formatDateIST } from '../../utils/formatters.js';
+import { useDocumentTitle } from '../../utils/useDocumentTitle.js';
 
 export const InviteJoinPage = () => {
   const { code } = useParams();
@@ -10,6 +11,11 @@ export const InviteJoinPage = () => {
   const { guest, refreshGuestSession } = useGuest();
 
   const [preview, setPreview] = useState(null);
+  useDocumentTitle(
+    preview?.wedding?.weddingName
+      ? `${preview.wedding.weddingName} Invitation`
+      : 'Wedding Invitation'
+  );
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
 
